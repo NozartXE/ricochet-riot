@@ -84,7 +84,7 @@ function stageTracer(state) {
 function stageLate(state) {
   baseState(state, 6, 5870, 1, 342);
   state.player.x = 620;
-  state.player.y = 700;
+  state.player.y = 712;
   state.player.aim = -1.4;
   const bots = [
     ['rivet', 420, 280], ['rivet', 700, 240], ['rivet', 940, 380],

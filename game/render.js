@@ -86,6 +86,49 @@ export function createRenderer(canvas) {
       context.fillRect(fx, fy, 10, 4);
       context.fillRect(fx + 4, fy + 8, 6, 3);
     }
+    // Rust patches: large, low-contrast, so the floor never reads empty
+    // at contact-sheet shrink but never competes with the threat.
+    for (const [rx, ry, rw, rh] of [[180, 420, 190, 90], [980, 180, 170, 80], [640, 640, 210, 90], [1120, 620, 150, 70]]) {
+      context.fillStyle = '#2b1e10';
+      context.beginPath();
+      context.ellipse(rx, ry, rw / 2, rh / 2, 0, 0, Math.PI * 2);
+      context.fill();
+      context.fillStyle = '#332614';
+      context.beginPath();
+      context.ellipse(rx - 20, ry - 8, rw / 4, rh / 4, 0, 0, Math.PI * 2);
+      context.fill();
+    }
+    // Scrap piles: bolted plates and bent bars left on the floor.
+    for (const [px, py] of [[300, 250], [1020, 330], [500, 720], [880, 660], [180, 660], [1150, 480]]) {
+      context.fillStyle = '#4a3820';
+      context.fillRect(px, py, 26, 10);
+      context.fillStyle = '#3d2c17';
+      context.fillRect(px + 6, py - 8, 18, 8);
+      context.fillStyle = PALETTE.wallBolt;
+      context.beginPath();
+      context.arc(px + 5, py + 5, 2, 0, Math.PI * 2);
+      context.fill();
+    }
+    // Faded hazard chevrons painted on the floor, echoing the border.
+    context.fillStyle = 'rgba(232, 163, 61, 0.10)';
+    for (let i = 0; i < 5; i += 1) {
+      context.beginPath();
+      context.moveTo(90 + i * 26, 140);
+      context.lineTo(104 + i * 26, 140);
+      context.lineTo(88 + i * 26, 170);
+      context.lineTo(74 + i * 26, 170);
+      context.closePath();
+      context.fill();
+    }
+    for (let i = 0; i < 5; i += 1) {
+      context.beginPath();
+      context.moveTo(1090 + i * 26, 730);
+      context.lineTo(1104 + i * 26, 730);
+      context.lineTo(1088 + i * 26, 760);
+      context.lineTo(1074 + i * 26, 760);
+      context.closePath();
+      context.fill();
+    }
   }
 
   function drawBorderAndWalls(walls) {
@@ -242,7 +285,9 @@ export function createRenderer(canvas) {
   function drawPlayer(player) {
     if (player.invulnerable > 0 && Math.floor(player.invulnerable * 12) % 2 === 0) return;
     const { x, y, aim } = player;
-    // Dark outer ring so the rig pops off the brown floor.
+    // Bright amber rim + dark outer ring so the rig pops off the brown
+    // floor and survives contact-sheet shrink.
+    circle(x, y, PLAYER.radius + 6, PALETTE.hudText);
     circle(x, y, PLAYER.radius + 3, '#241608');
     // Barrel first (under the hull).
     context.fillStyle = PALETTE.playerBarrel;

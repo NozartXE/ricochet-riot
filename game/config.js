@@ -12,7 +12,7 @@ export const FIELD = { width: 1280, height: 800 };
 export const STEP = 1 / 60;
 
 export const PLAYER = {
-  radius: 22,
+  radius: 26,
   speed: 340,
   fireCooldown: 0.16,
   maxLives: 3,
